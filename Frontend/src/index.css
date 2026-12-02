@@ -56,3 +56,22 @@
   scrollbar-width: thin;
   scrollbar-color: #cbd5e1 transparent;
 }
+
+nav a.active {
+  color: #cc5400;
+}
+
+
+.scaleAnime {
+  
+  animation: scaleAnime 1s  forwards infinite;
+}
+
+@keyframes scaleAnime {
+  0% {
+    scale: 1;
+  }
+  
+  100% {scale: 2;}
+}
+
