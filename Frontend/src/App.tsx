@@ -8,7 +8,7 @@ import UpdatePage from "./pages/UpdatePage";
 import AccessPage from "./pages/AccessPage";
 import NotFoundPage from "./pages/NotFoundPage";
 // import ProfilePage from "./pages/ProfilePage";
-import Profile from "./pages/ProfilePage copy";
+import Profile from "./pages/ProfilePage2";
 import { getAccount } from "./Functions/account";
 import type { DemoAccount } from "./Types";
 import { MainContainer } from "./components/containers";
@@ -23,9 +23,9 @@ export default function App() {
         <MainHeader isLogin={isLogin} userData={account} setAccount={setAccount} />
         <Routes>
           <Route path="/" element={<Workspace />}>
-            <Route path="/dashboard" element={<DashboardPage />} />
+            <Route path="dashboard" element={<DashboardPage />} />
           </Route>
-          <Route path="getdata" element={<GetDataPage />} />
+          <Route path="/getdata" element={<GetDataPage />} />
           <Route path="/updatedata" element={<UpdatePage />} />
           <Route path="/login" element={<AccessPage isLogin={isLogin} setAccount={setAccount} />} />
           <Route path="/signup" element={<AccessPage isLogin={isLogin} setAccount={setAccount} />} />
