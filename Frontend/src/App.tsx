@@ -1,29 +1,40 @@
-import {  useState } from "react";
-import MainHeader  from "./Components/Header";
-import UpdatePage from "./Components/Sections/UpdateData";
-import GetDataPage from "./Components/Sections/GetData";
-import { Page } from "./Types";
-import LoginPage from "./Components/Start";
+import { useState } from "react";
 import { Route, Routes, BrowserRouter } from "react-router-dom";
+import MainHeader from "./components/Header";
+import Workspace from "./components/Workspace";
+import DashboardPage from "./pages/Dashboard";
+import GetDataPage from "./pages/GetData/index";
+import UpdatePage from "./pages/UpdatePage";
+import AccessPage from "./pages/AccessPage";
+import NotFoundPage from "./pages/NotFoundPage";
+// import ProfilePage from "./pages/ProfilePage";
+import Profile from "./pages/ProfilePage copy";
+import { getAccount } from "./Functions/account";
+import type { DemoAccount } from "./Types";
+import { MainContainer } from "./components/containers";
 
 export default function App() {
-  const [page, setPage] = useState<Page>("update");
-  const [userEmail, setUserEmail] = useState("");
-
-
+  const [account, setAccount] = useState<DemoAccount | undefined>(() => getAccount());
+  const isLogin = Boolean(account);
 
   return (
     <BrowserRouter basename="/">
-      <div className="flex h-screen min-w-[1024px] flex-col overflow-hidden bg-[#f6f7f9] text-slate-900">
-      {!userEmail ? (<MainHeader isLogin={false} />) : (<MainHeader isLogin={true} />)}
-      <Routes>
-        {!userEmail ? (<Route path="/" element={<h1>Must login first</h1>}/>) : (<Route path="/" element={<h1>Start Page</h1>}/>)}
-        <Route path="/login" element={<LoginPage />}/>
-        <Route path="/signup" element={<LoginPage />}/>
-        <Route path="/getdata" element={<GetDataPage/>}/>
-            
-      </Routes>
-      </div>
+      <MainContainer>
+        <MainHeader isLogin={isLogin} userData={account} setAccount={setAccount} />
+        <Routes>
+          <Route path="/" element={<Workspace />}>
+            <Route path="/dashboard" element={<DashboardPage />} />
+          </Route>
+          <Route path="getdata" element={<GetDataPage />} />
+          <Route path="/updatedata" element={<UpdatePage />} />
+          <Route path="/login" element={<AccessPage isLogin={isLogin} setAccount={setAccount} />} />
+          <Route path="/signup" element={<AccessPage isLogin={isLogin} setAccount={setAccount} />} />
+          <Route path="/profile" element={<Profile />} />
+
+
+          <Route path="/*" element={<NotFoundPage />} />
+        </Routes>
+      </MainContainer>
     </BrowserRouter>
   );
 }

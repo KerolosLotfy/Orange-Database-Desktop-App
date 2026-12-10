@@ -1,4 +1,5 @@
-export type Page = "update" | "get"| "check";
+export type Page = "update" | "get" | "check";
+
 
 export type DataSection =
   | "Search"
@@ -23,18 +24,25 @@ export type ImportRow = {
 
 
 export type user = {
-  userID:number,
-  username:string,
-  email:string,
-  password:string,
-  team:"power" | "sharing"
+  userID: number,
+  username: string,
+  email: string,
+  password: string,
+  team: "power" | "sharing"
   rule: "admin" | "user"
 }
 
 
 export interface allTypes {
-    Page:Page,
-    DataSection:DataSection,
-    ImportRow:ImportRow,
-    user:user
+  Page: Page,
+  DataSection: DataSection,
+  ImportRow: ImportRow,
+  user: user
 }
+
+export type DemoAccount = {
+  email: string; username: string; phone: string; team: string;
+  salt: string; passwordVerifier: string; createdAt: string;
+}
+
+export type AccountContext = { account: DemoAccount; setAccount: (account: DemoAccount) => void };

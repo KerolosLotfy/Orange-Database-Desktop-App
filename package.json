@@ -1,0 +1,13 @@
+{
+  "name": "Orange Database App",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev-frontend": "cd .\\Frontend\\ & npm run dev ",
+    "build-frontend": "cd .\\Frontend\\ & npm run build ",
+    "install-frontend": "cd .\\Frontend\\ & npm i ",
+    "install-backend": "cd .\\backend\\ & ",
+    "run-server": "cd .\\backend\\ &  "
+  }
+}
